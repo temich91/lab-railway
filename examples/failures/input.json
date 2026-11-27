@@ -1,0 +1,132 @@
+{
+  "scenarioName": "Сценарий со сбоями: авария на перегоне и поломка локомотива",
+  "stations": [
+    {
+      "name": "Station-A",
+      "tracksCount": 2,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-B",
+      "tracksCount": 2,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-C",
+      "tracksCount": 2,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    }
+  ],
+  "segments": [
+    {
+      "id": "Segment-A-B",
+      "stationA": "Station-A",
+      "stationB": "Station-B",
+      "distanceKm": 45.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-B-C",
+      "stationA": "Station-B",
+      "stationB": "Station-C",
+      "distanceKm": 35.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    }
+  ],
+  "trains": [
+    {
+      "id": "Train-1",
+      "homeStation": "Station-A",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 60.0,
+      "route": [
+        "Station-A",
+        "Station-B",
+        "Station-C"
+      ],
+      "wagons": [
+        {
+          "id": "Wagon-T1-1",
+          "compatibleType": "LIQUID",
+          "capacity": 60.0
+        },
+        {
+          "id": "Wagon-T1-2",
+          "compatibleType": "BULK",
+          "capacity": 70.0
+        }
+      ],
+      "operatingCostPerKm": 6
+    },
+    {
+      "id": "Train-2",
+      "homeStation": "Station-A",
+      "locomotivePower": 4000.0,
+      "maxTractionWeight": 3000.0,
+      "tareWeight": 400.0,
+      "speedKmH": 60.0,
+      "route": [
+        "Station-A",
+        "Station-B"
+      ],
+      "wagons": [
+        {
+          "id": "Wagon-T2-1",
+          "compatibleType": "PLATFORM",
+          "capacity": 65.0
+        },
+        {
+          "id": "Wagon-T2-2",
+          "compatibleType": "HAZARDOUS",
+          "capacity": 40.0
+        }
+      ],
+      "operatingCostPerKm": 8
+    }
+  ],
+  "cargos": [
+    {
+      "id": "Cargo-Emergency-Oil",
+      "type": "LIQUID",
+      "weight": 50.0,
+      "fromStation": "Station-A",
+      "toStation": "Station-B",
+      "deadline": 250,
+      "priority": 10,
+      "value": 3000.0
+    },
+    {
+      "id": "Cargo-Pipes-Failure",
+      "type": "PLATFORM",
+      "weight": 55.0,
+      "fromStation": "Station-A",
+      "toStation": "Station-B",
+      "deadline": 300,
+      "priority": 5,
+      "value": 1100.0
+    }
+  ],
+  "failures": [
+    {
+      "type": "TRACK_BLOCKED",
+      "target": "Segment-A-B",
+      "triggerTime": 20,
+      "duration": 45,
+      "description": "Обрыв контактной сети на перегоне Segment-A-B. Движение остановлено на 45 минут."
+    },
+    {
+      "type": "LOCOMOTIVE_BREAKDOWN",
+      "target": "Train-2",
+      "triggerTime": 0,
+      "duration": 90,
+      "description": "Ремонт локомотива Train-2, восстановление на 90-й минуте."
+    }
+  ]
+}

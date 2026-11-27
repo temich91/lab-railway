@@ -1,0 +1,42 @@
+{
+  "scenarioName" : "Штатная доставка грузов с переговорами поездов за слоты",
+  "executionTimestamp" : 1794973353026,
+  "cargoResults" : [ {
+    "cargoId" : "Cargo-Oil-1",
+    "type" : "LIQUID",
+    "weight" : 55.0,
+    "from" : "Station-A",
+    "to" : "Station-C",
+    "trainId" : "-",
+    "departTime" : -1,
+    "arrivalTime" : -1,
+    "deadline" : 60,
+    "onTime" : false,
+    "cost" : 0.0,
+    "status" : "NO_FEASIBLE_TRAIN"
+  }, {
+    "cargoId" : "After-Rollback",
+    "type" : "LIQUID",
+    "weight" : 55.0,
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "trainId" : "Train-1",
+    "departTime" : 15,
+    "arrivalTime" : 60,
+    "deadline" : 140,
+    "onTime" : true,
+    "cost" : 294.75,
+    "status" : "DELIVERED"
+  } ],
+  "trainLegs" : [ {
+    "trainId" : "Train-1",
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "departTime" : 15,
+    "arrivalTime" : 60,
+    "cargos" : [ "After-Rollback" ]
+  } ],
+  "negotiationEvents" : [ ],
+  "incidentEvents" : [ ],
+  "conflictEvents" : [ ]
+}

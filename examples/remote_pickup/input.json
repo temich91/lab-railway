@@ -1,0 +1,117 @@
+{
+  "scenarioName": "remote_pickup",
+  "stations": [
+    {
+      "name": "Station-A",
+      "tracksCount": 2,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-B",
+      "tracksCount": 2,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-C",
+      "tracksCount": 2,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    }
+  ],
+  "segments": [
+    {
+      "id": "Segment-A-B",
+      "stationA": "Station-A",
+      "stationB": "Station-B",
+      "distanceKm": 45.0,
+      "safeInterval": 10,
+      "doubleTrack": true
+    },
+    {
+      "id": "Segment-B-C",
+      "stationA": "Station-B",
+      "stationB": "Station-C",
+      "distanceKm": 35.0,
+      "safeInterval": 10,
+      "doubleTrack": true
+    }
+  ],
+  "trains": [
+    {
+      "id": "Train-1",
+      "homeStation": "Station-A",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 60.0,
+      "route": [
+        "Station-A",
+        "Station-B",
+        "Station-C"
+      ],
+      "wagons": [
+        {
+          "id": "Wagon-T1-1",
+          "compatibleType": "LIQUID",
+          "capacity": 60.0
+        },
+        {
+          "id": "Wagon-T1-2",
+          "compatibleType": "BULK",
+          "capacity": 70.0
+        },
+        {
+          "id": "Wagon-T1-3",
+          "compatibleType": "GENERAL",
+          "capacity": 50.0
+        }
+      ],
+      "operatingCostPerKm": 6
+    },
+    {
+      "id": "Train-2",
+      "homeStation": "Station-A",
+      "locomotivePower": 4000.0,
+      "maxTractionWeight": 3000.0,
+      "tareWeight": 400.0,
+      "speedKmH": 60.0,
+      "route": [
+        "Station-A",
+        "Station-B"
+      ],
+      "wagons": [
+        {
+          "id": "Wagon-T2-1",
+          "compatibleType": "LIQUID",
+          "capacity": 60.0
+        },
+        {
+          "id": "Wagon-T2-2",
+          "compatibleType": "PLATFORM",
+          "capacity": 65.0
+        },
+        {
+          "id": "Wagon-T2-3",
+          "compatibleType": "HAZARDOUS",
+          "capacity": 40.0
+        }
+      ],
+      "operatingCostPerKm": 8
+    }
+  ],
+  "cargos": [
+    {
+      "id": "Cargo-Oil-1",
+      "type": "LIQUID",
+      "weight": 55.0,
+      "fromStation": "Station-B",
+      "toStation": "Station-A",
+      "deadline": 250,
+      "priority": 8,
+      "value": 1500.0
+    }
+  ],
+  "failures": []
+}

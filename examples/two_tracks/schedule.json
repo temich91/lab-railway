@@ -1,0 +1,49 @@
+{
+  "scenarioName" : "two_tracks",
+  "executionTimestamp" : 1794973359684,
+  "cargoResults" : [ {
+    "cargoId" : "Cargo-1",
+    "type" : "LIQUID",
+    "weight" : 55.0,
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "trainId" : "Train-1",
+    "departTime" : 15,
+    "arrivalTime" : 60,
+    "deadline" : 250,
+    "onTime" : true,
+    "cost" : 294.75,
+    "status" : "DELIVERED"
+  }, {
+    "cargoId" : "Cargo-2",
+    "type" : "LIQUID",
+    "weight" : 55.0,
+    "from" : "Station-B",
+    "to" : "Station-A",
+    "trainId" : "Train-1",
+    "departTime" : 90,
+    "arrivalTime" : 135,
+    "deadline" : 250,
+    "onTime" : true,
+    "cost" : 294.75,
+    "status" : "DELIVERED"
+  } ],
+  "trainLegs" : [ {
+    "trainId" : "Train-1",
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "departTime" : 15,
+    "arrivalTime" : 60,
+    "cargos" : [ "Cargo-1" ]
+  }, {
+    "trainId" : "Train-1",
+    "from" : "Station-B",
+    "to" : "Station-A",
+    "departTime" : 90,
+    "arrivalTime" : 135,
+    "cargos" : [ "Cargo-2" ]
+  } ],
+  "negotiationEvents" : [ ],
+  "incidentEvents" : [ ],
+  "conflictEvents" : [ ]
+}

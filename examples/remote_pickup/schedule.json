@@ -1,0 +1,36 @@
+{
+  "scenarioName" : "remote_pickup",
+  "executionTimestamp" : 1794973347491,
+  "cargoResults" : [ {
+    "cargoId" : "Cargo-Oil-1",
+    "type" : "LIQUID",
+    "weight" : 55.0,
+    "from" : "Station-B",
+    "to" : "Station-A",
+    "trainId" : "Train-1",
+    "departTime" : 61,
+    "arrivalTime" : 106,
+    "deadline" : 250,
+    "onTime" : true,
+    "cost" : 564.75,
+    "status" : "DELIVERED"
+  } ],
+  "trainLegs" : [ {
+    "trainId" : "Train-1",
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "departTime" : 0,
+    "arrivalTime" : 45,
+    "cargos" : [ ]
+  }, {
+    "trainId" : "Train-1",
+    "from" : "Station-B",
+    "to" : "Station-A",
+    "departTime" : 61,
+    "arrivalTime" : 106,
+    "cargos" : [ "Cargo-Oil-1" ]
+  } ],
+  "negotiationEvents" : [ ],
+  "incidentEvents" : [ ],
+  "conflictEvents" : [ ]
+}

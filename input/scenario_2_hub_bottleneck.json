@@ -1,0 +1,214 @@
+{
+  "scenarioName": "Сценарий 2: Узловой хаб на 2 пути с оборотом и освобождением путей (5 станций, 5 поездов)",
+  "stations": [
+    {
+      "name": "Station-Hub",
+      "tracksCount": 2,
+      "loadingTime": 15,
+      "unloadingTime": 20
+    },
+    {
+      "name": "Station-North",
+      "tracksCount": 3,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-South",
+      "tracksCount": 3,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-West",
+      "tracksCount": 3,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-East",
+      "tracksCount": 3,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    }
+  ],
+  "segments": [
+    {
+      "id": "Segment-North-Hub",
+      "stationA": "Station-North",
+      "stationB": "Station-Hub",
+      "distanceKm": 45.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-South-Hub",
+      "stationA": "Station-South",
+      "stationB": "Station-Hub",
+      "distanceKm": 40.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-West-Hub",
+      "stationA": "Station-West",
+      "stationB": "Station-Hub",
+      "distanceKm": 50.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-East-Hub",
+      "stationA": "Station-East",
+      "stationB": "Station-Hub",
+      "distanceKm": 42.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    }
+  ],
+  "trains": [
+    {
+      "id": "Train-Hub",
+      "homeStation": "Station-Hub",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 60.0,
+      "operatingCostPerKm": 6.0,
+      "route": [],
+      "wagons": [
+        {
+          "id": "Wagon-Hub-1",
+          "compatibleType": "BULK",
+          "capacity": 70.0
+        }
+      ]
+    },
+    {
+      "id": "Train-North",
+      "homeStation": "Station-North",
+      "locomotivePower": 4200.0,
+      "maxTractionWeight": 3200.0,
+      "tareWeight": 420.0,
+      "speedKmH": 75.0,
+      "operatingCostPerKm": 5.5,
+      "route": [],
+      "wagons": [
+        {
+          "id": "Wagon-North-1",
+          "compatibleType": "GENERAL",
+          "capacity": 65.0
+        }
+      ]
+    },
+    {
+      "id": "Train-South",
+      "homeStation": "Station-South",
+      "locomotivePower": 4600.0,
+      "maxTractionWeight": 3600.0,
+      "tareWeight": 460.0,
+      "speedKmH": 80.0,
+      "operatingCostPerKm": 6.2,
+      "route": [],
+      "wagons": [
+        {
+          "id": "Wagon-South-1",
+          "compatibleType": "LIQUID",
+          "capacity": 60.0
+        }
+      ]
+    },
+    {
+      "id": "Train-West",
+      "homeStation": "Station-West",
+      "locomotivePower": 4400.0,
+      "maxTractionWeight": 3400.0,
+      "tareWeight": 440.0,
+      "speedKmH": 70.0,
+      "operatingCostPerKm": 5.8,
+      "route": [],
+      "wagons": [
+        {
+          "id": "Wagon-West-1",
+          "compatibleType": "PLATFORM",
+          "capacity": 65.0
+        }
+      ]
+    },
+    {
+      "id": "Train-East",
+      "homeStation": "Station-East",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 65.0,
+      "operatingCostPerKm": 6.0,
+      "route": [],
+      "wagons": [
+        {
+          "id": "Wagon-East-1",
+          "compatibleType": "HAZARDOUS",
+          "capacity": 55.0
+        }
+      ]
+    }
+  ],
+  "cargos": [
+    {
+      "id": "Cargo-Hub-Out",
+      "readyTime": 0,
+      "type": "BULK",
+      "weight": 55.0,
+      "fromStation": "Station-Hub",
+      "toStation": "Station-North",
+      "deadline": 250,
+      "priority": 7,
+      "value": 1500.0
+    },
+    {
+      "id": "Cargo-North-In",
+      "readyTime": 0,
+      "type": "GENERAL",
+      "weight": 50.0,
+      "fromStation": "Station-North",
+      "toStation": "Station-Hub",
+      "deadline": 250,
+      "priority": 8,
+      "value": 1400.0
+    },
+    {
+      "id": "Cargo-Hub-Turnaround",
+      "readyTime": 120,
+      "type": "GENERAL",
+      "weight": 45.0,
+      "fromStation": "Station-Hub",
+      "toStation": "Station-South",
+      "deadline": 300,
+      "priority": 8,
+      "value": 1600.0
+    },
+    {
+      "id": "Cargo-West-In",
+      "readyTime": 130,
+      "type": "PLATFORM",
+      "weight": 52.0,
+      "fromStation": "Station-West",
+      "toStation": "Station-Hub",
+      "deadline": 350,
+      "priority": 5,
+      "value": 1300.0
+    },
+    {
+      "id": "Cargo-East-In",
+      "readyTime": 130,
+      "type": "HAZARDOUS",
+      "weight": 42.0,
+      "fromStation": "Station-East",
+      "toStation": "Station-Hub",
+      "deadline": 350,
+      "priority": 9,
+      "value": 1900.0
+    }
+  ],
+  "failures": []
+}

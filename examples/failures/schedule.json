@@ -1,0 +1,63 @@
+{
+  "scenarioName" : "Сценарий со сбоями: авария на перегоне и поломка локомотива",
+  "executionTimestamp" : 1794973341602,
+  "cargoResults" : [ {
+    "cargoId" : "Cargo-Emergency-Oil",
+    "type" : "LIQUID",
+    "weight" : 50.0,
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "trainId" : "Train-1",
+    "departTime" : 70,
+    "arrivalTime" : 115,
+    "deadline" : 250,
+    "onTime" : true,
+    "cost" : 292.5,
+    "status" : "DELIVERED"
+  }, {
+    "cargoId" : "Cargo-Pipes-Failure",
+    "type" : "PLATFORM",
+    "weight" : 55.0,
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "trainId" : "Train-2",
+    "departTime" : 105,
+    "arrivalTime" : 150,
+    "deadline" : 300,
+    "onTime" : true,
+    "cost" : 384.75,
+    "status" : "DELIVERED"
+  } ],
+  "trainLegs" : [ {
+    "trainId" : "Train-1",
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "departTime" : 70,
+    "arrivalTime" : 115,
+    "cargos" : [ "Cargo-Emergency-Oil" ]
+  }, {
+    "trainId" : "Train-2",
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "departTime" : 105,
+    "arrivalTime" : 150,
+    "cargos" : [ "Cargo-Pipes-Failure" ]
+  } ],
+  "negotiationEvents" : [ ],
+  "incidentEvents" : [ {
+    "type" : "TRACK_BLOCKED",
+    "target" : "Segment-A-B",
+    "triggerTime" : 20,
+    "duration" : 45,
+    "description" : "Обрыв контактной сети на перегоне Segment-A-B. Движение остановлено на 45 минут.",
+    "resolution" : "Перегон заблокирован. Поезда запрашивают объезд или сдвиг слотов."
+  }, {
+    "type" : "LOCOMOTIVE_BREAKDOWN",
+    "target" : "Train-2",
+    "triggerTime" : 0,
+    "duration" : 90,
+    "description" : "Ремонт локомотива Train-2, восстановление на 90-й минуте.",
+    "resolution" : "Учтён интервал ремонта. Выбор другого поезда либо ожидание восстановления до дедлайна."
+  } ],
+  "conflictEvents" : [ ]
+}

@@ -1,0 +1,214 @@
+{
+  "scenarioName": "Сценарий 3: Конфликты скоростей и встречное движение на однопутных перегонах (5 станций, 5 поездов)",
+  "stations": [
+    {
+      "name": "Station-A",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-B",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-C",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-D",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-E",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    }
+  ],
+  "segments": [
+    {
+      "id": "Segment-A-B",
+      "stationA": "Station-A",
+      "stationB": "Station-B",
+      "distanceKm": 60.0,
+      "safeInterval": 12,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-B-C",
+      "stationA": "Station-B",
+      "stationB": "Station-C",
+      "distanceKm": 40.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-C-D",
+      "stationA": "Station-C",
+      "stationB": "Station-D",
+      "distanceKm": 50.0,
+      "safeInterval": 12,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-D-E",
+      "stationA": "Station-D",
+      "stationB": "Station-E",
+      "distanceKm": 45.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    }
+  ],
+  "trains": [
+    {
+      "id": "Train-Slow",
+      "homeStation": "Station-A",
+      "locomotivePower": 3500.0,
+      "maxTractionWeight": 3000.0,
+      "tareWeight": 400.0,
+      "speedKmH": 40.0,
+      "operatingCostPerKm": 4.5,
+      "route": ["Station-A", "Station-B"],
+      "wagons": [
+        {
+          "id": "Wagon-Slow-1",
+          "compatibleType": "BULK",
+          "capacity": 70.0
+        }
+      ]
+    },
+    {
+      "id": "Train-Fast",
+      "homeStation": "Station-A",
+      "locomotivePower": 5500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 100.0,
+      "operatingCostPerKm": 5.0,
+      "route": ["Station-A", "Station-B"],
+      "wagons": [
+        {
+          "id": "Wagon-Fast-1",
+          "compatibleType": "LIQUID",
+          "capacity": 65.0
+        }
+      ]
+    },
+    {
+      "id": "Train-Headon",
+      "homeStation": "Station-B",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3200.0,
+      "tareWeight": 420.0,
+      "speedKmH": 60.0,
+      "operatingCostPerKm": 5.2,
+      "route": ["Station-B", "Station-A"],
+      "wagons": [
+        {
+          "id": "Wagon-Headon-1",
+          "compatibleType": "GENERAL",
+          "capacity": 60.0
+        }
+      ]
+    },
+    {
+      "id": "Train-Mid-CD",
+      "homeStation": "Station-C",
+      "locomotivePower": 4600.0,
+      "maxTractionWeight": 3400.0,
+      "tareWeight": 430.0,
+      "speedKmH": 75.0,
+      "operatingCostPerKm": 5.8,
+      "route": ["Station-C", "Station-D"],
+      "wagons": [
+        {
+          "id": "Wagon-Mid-1",
+          "compatibleType": "PLATFORM",
+          "capacity": 65.0
+        }
+      ]
+    },
+    {
+      "id": "Train-Mid-DC",
+      "homeStation": "Station-D",
+      "locomotivePower": 4400.0,
+      "maxTractionWeight": 3300.0,
+      "tareWeight": 440.0,
+      "speedKmH": 50.0,
+      "operatingCostPerKm": 5.5,
+      "route": ["Station-D", "Station-C"],
+      "wagons": [
+        {
+          "id": "Wagon-Mid-2",
+          "compatibleType": "HAZARDOUS",
+          "capacity": 55.0
+        }
+      ]
+    }
+  ],
+  "cargos": [
+    {
+      "id": "Cargo-Slow-Bulk",
+      "readyTime": 0,
+      "type": "BULK",
+      "weight": 55.0,
+      "fromStation": "Station-A",
+      "toStation": "Station-B",
+      "deadline": 350,
+      "priority": 6,
+      "value": 1400.0
+    },
+    {
+      "id": "Cargo-Fast-Liquid",
+      "readyTime": 5,
+      "type": "LIQUID",
+      "weight": 50.0,
+      "fromStation": "Station-A",
+      "toStation": "Station-B",
+      "deadline": 350,
+      "priority": 8,
+      "value": 1600.0
+    },
+    {
+      "id": "Cargo-Headon-General",
+      "readyTime": 10,
+      "type": "GENERAL",
+      "weight": 45.0,
+      "fromStation": "Station-B",
+      "toStation": "Station-A",
+      "deadline": 350,
+      "priority": 7,
+      "value": 1500.0
+    },
+    {
+      "id": "Cargo-Mid-Platform",
+      "readyTime": 0,
+      "type": "PLATFORM",
+      "weight": 50.0,
+      "fromStation": "Station-C",
+      "toStation": "Station-D",
+      "deadline": 300,
+      "priority": 5,
+      "value": 1200.0
+    },
+    {
+      "id": "Cargo-Mid-Hazardous",
+      "readyTime": 10,
+      "type": "HAZARDOUS",
+      "weight": 40.0,
+      "fromStation": "Station-D",
+      "toStation": "Station-C",
+      "deadline": 300,
+      "priority": 9,
+      "value": 1800.0
+    }
+  ],
+  "failures": []
+}

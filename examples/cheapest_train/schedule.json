@@ -1,0 +1,29 @@
+{
+  "scenarioName" : "Штатная доставка грузов с переговорами поездов за слоты",
+  "executionTimestamp" : 1794973348548,
+  "cargoResults" : [ {
+    "cargoId" : "Cargo-Oil-1",
+    "type" : "LIQUID",
+    "weight" : 55.0,
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "trainId" : "Train-2",
+    "departTime" : 15,
+    "arrivalTime" : 60,
+    "deadline" : 140,
+    "onTime" : true,
+    "cost" : 384.75,
+    "status" : "DELIVERED"
+  } ],
+  "trainLegs" : [ {
+    "trainId" : "Train-2",
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "departTime" : 15,
+    "arrivalTime" : 60,
+    "cargos" : [ "Cargo-Oil-1" ]
+  } ],
+  "negotiationEvents" : [ ],
+  "incidentEvents" : [ ],
+  "conflictEvents" : [ ]
+}

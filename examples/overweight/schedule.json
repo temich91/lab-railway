@@ -1,0 +1,22 @@
+{
+  "scenarioName" : "Штатная доставка грузов с переговорами поездов за слоты",
+  "executionTimestamp" : 1794973364848,
+  "cargoResults" : [ {
+    "cargoId" : "Cargo-Oil-1",
+    "type" : "LIQUID",
+    "weight" : 100.0,
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "trainId" : "-",
+    "departTime" : -1,
+    "arrivalTime" : -1,
+    "deadline" : 140,
+    "onTime" : false,
+    "cost" : 0.0,
+    "status" : "NO_FEASIBLE_TRAIN"
+  } ],
+  "trainLegs" : [ ],
+  "negotiationEvents" : [ ],
+  "incidentEvents" : [ ],
+  "conflictEvents" : [ ]
+}

@@ -1,0 +1,56 @@
+{
+  "scenarioName" : "Штатная доставка грузов с переговорами поездов за слоты",
+  "executionTimestamp" : 1794973358944,
+  "cargoResults" : [ {
+    "cargoId" : "Cargo-Oil-1",
+    "type" : "LIQUID",
+    "weight" : 55.0,
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "trainId" : "Train-1",
+    "departTime" : 15,
+    "arrivalTime" : 60,
+    "deadline" : 300,
+    "onTime" : true,
+    "cost" : 294.75,
+    "status" : "DELIVERED"
+  }, {
+    "cargoId" : "Oil-Repeat",
+    "type" : "LIQUID",
+    "weight" : 55.0,
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "trainId" : "Train-1",
+    "departTime" : 136,
+    "arrivalTime" : 181,
+    "deadline" : 300,
+    "onTime" : true,
+    "cost" : 564.75,
+    "status" : "DELIVERED"
+  } ],
+  "trainLegs" : [ {
+    "trainId" : "Train-1",
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "departTime" : 15,
+    "arrivalTime" : 60,
+    "cargos" : [ "Cargo-Oil-1" ]
+  }, {
+    "trainId" : "Train-1",
+    "from" : "Station-B",
+    "to" : "Station-A",
+    "departTime" : 75,
+    "arrivalTime" : 120,
+    "cargos" : [ ]
+  }, {
+    "trainId" : "Train-1",
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "departTime" : 136,
+    "arrivalTime" : 181,
+    "cargos" : [ "Oil-Repeat" ]
+  } ],
+  "negotiationEvents" : [ ],
+  "incidentEvents" : [ ],
+  "conflictEvents" : [ ]
+}

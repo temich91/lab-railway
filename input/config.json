@@ -1,0 +1,309 @@
+{
+  "scenarioName": "Шесть станций и семь поездов с разными скоростями",
+  "stations": [
+    {
+      "name": "Station-A",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-B",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-C",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-D",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-E",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-F",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    }
+  ],
+  "segments": [
+    {
+      "id": "Segment-A-B",
+      "stationA": "Station-A",
+      "stationB": "Station-B",
+      "distanceKm": 45,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-B-C",
+      "stationA": "Station-B",
+      "stationB": "Station-C",
+      "distanceKm": 35,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-C-D",
+      "stationA": "Station-C",
+      "stationB": "Station-D",
+      "distanceKm": 48,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-D-E",
+      "stationA": "Station-D",
+      "stationB": "Station-E",
+      "distanceKm": 55,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-E-F",
+      "stationA": "Station-E",
+      "stationB": "Station-F",
+      "distanceKm": 40,
+      "safeInterval": 10,
+      "doubleTrack": false
+    }
+  ],
+  "trains": [
+    {
+      "id": "Train-1",
+      "homeStation": "Station-A",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 60,
+      "route": [
+        "Station-A",
+        "Station-B"
+      ],
+      "wagons": [
+        {
+          "id": "Wagon-1",
+          "compatibleType": "BULK",
+          "capacity": 70
+        }
+      ],
+      "operatingCostPerKm": 6
+    },
+    {
+      "id": "Train-2",
+      "homeStation": "Station-A",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 90,
+      "route": [
+        "Station-A",
+        "Station-B"
+      ],
+      "wagons": [
+        {
+          "id": "Wagon-2",
+          "compatibleType": "LIQUID",
+          "capacity": 70
+        }
+      ],
+      "operatingCostPerKm": 6
+    },
+    {
+      "id": "Train-3",
+      "homeStation": "Station-B",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 75,
+      "route": [
+        "Station-B",
+        "Station-A"
+      ],
+      "wagons": [
+        {
+          "id": "Wagon-3",
+          "compatibleType": "GENERAL",
+          "capacity": 70
+        }
+      ],
+      "operatingCostPerKm": 6
+    },
+    {
+      "id": "Train-4",
+      "homeStation": "Station-C",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 80,
+      "route": [
+        "Station-C",
+        "Station-D"
+      ],
+      "wagons": [
+        {
+          "id": "Wagon-4",
+          "compatibleType": "PLATFORM",
+          "capacity": 70
+        }
+      ],
+      "operatingCostPerKm": 6
+    },
+    {
+      "id": "Train-5",
+      "homeStation": "Station-D",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 65,
+      "route": [
+        "Station-D",
+        "Station-C"
+      ],
+      "wagons": [
+        {
+          "id": "Wagon-5",
+          "compatibleType": "HAZARDOUS",
+          "capacity": 70
+        }
+      ],
+      "operatingCostPerKm": 6
+    },
+    {
+      "id": "Train-6",
+      "homeStation": "Station-E",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 100,
+      "route": [
+        "Station-E",
+        "Station-F"
+      ],
+      "wagons": [
+        {
+          "id": "Wagon-6",
+          "compatibleType": "BULK",
+          "capacity": 70
+        }
+      ],
+      "operatingCostPerKm": 6
+    },
+    {
+      "id": "Train-7",
+      "homeStation": "Station-F",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 70,
+      "route": [
+        "Station-F",
+        "Station-E"
+      ],
+      "wagons": [
+        {
+          "id": "Wagon-7",
+          "compatibleType": "LIQUID",
+          "capacity": 70
+        }
+      ],
+      "operatingCostPerKm": 6
+    }
+  ],
+  "cargos": [
+    {
+      "id": "Cargo-1",
+      "type": "BULK",
+      "weight": 55.0,
+      "fromStation": "Station-A",
+      "toStation": "Station-B",
+      "deadline": 300,
+      "priority": 8,
+      "value": 1500.0
+    },
+    {
+      "id": "Cargo-2",
+      "type": "LIQUID",
+      "weight": 55.0,
+      "fromStation": "Station-A",
+      "toStation": "Station-B",
+      "deadline": 300,
+      "priority": 8,
+      "value": 1500.0
+    },
+    {
+      "id": "Cargo-3",
+      "type": "GENERAL",
+      "weight": 55.0,
+      "fromStation": "Station-B",
+      "toStation": "Station-A",
+      "deadline": 300,
+      "priority": 8,
+      "value": 1500.0
+    },
+    {
+      "id": "Cargo-4",
+      "type": "PLATFORM",
+      "weight": 55.0,
+      "fromStation": "Station-C",
+      "toStation": "Station-D",
+      "deadline": 300,
+      "priority": 8,
+      "value": 1500.0
+    },
+    {
+      "id": "Cargo-5",
+      "type": "HAZARDOUS",
+      "weight": 55.0,
+      "fromStation": "Station-D",
+      "toStation": "Station-C",
+      "deadline": 300,
+      "priority": 8,
+      "value": 1500.0
+    },
+    {
+      "id": "Cargo-6",
+      "type": "BULK",
+      "weight": 55.0,
+      "fromStation": "Station-E",
+      "toStation": "Station-F",
+      "deadline": 300,
+      "priority": 8,
+      "value": 1500.0
+    },
+    {
+      "id": "Cargo-7",
+      "type": "LIQUID",
+      "weight": 55.0,
+      "fromStation": "Station-F",
+      "toStation": "Station-E",
+      "deadline": 300,
+      "priority": 8,
+      "value": 1500.0
+    },
+    {
+      "id": "Cargo-8",
+      "type": "BULK",
+      "weight": 55.0,
+      "fromStation": "Station-B",
+      "toStation": "Station-A",
+      "deadline": 300,
+      "priority": 8,
+      "value": 1500.0,
+      "readyTime": 20
+    }
+  ],
+  "failures": []
+}

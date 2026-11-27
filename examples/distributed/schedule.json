@@ -1,0 +1,98 @@
+{
+  "scenarioName" : "Штатная доставка грузов с переговорами поездов за слоты",
+  "executionTimestamp" : 1794973341585,
+  "cargoResults" : [ {
+    "cargoId" : "Cargo-Oil-1",
+    "type" : "LIQUID",
+    "weight" : 55.0,
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "trainId" : "Train-1",
+    "departTime" : 15,
+    "arrivalTime" : 60,
+    "deadline" : 140,
+    "onTime" : true,
+    "cost" : 294.75,
+    "status" : "DELIVERED"
+  }, {
+    "cargoId" : "Cargo-Grain-2",
+    "type" : "BULK",
+    "weight" : 65.0,
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "trainId" : "-",
+    "departTime" : -1,
+    "arrivalTime" : -1,
+    "deadline" : 180,
+    "onTime" : false,
+    "cost" : 0.0,
+    "status" : "NO_FEASIBLE_TRAIN"
+  }, {
+    "cargoId" : "Cargo-Pipes-3",
+    "type" : "PLATFORM",
+    "weight" : 60.0,
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "trainId" : "Train-2",
+    "departTime" : 25,
+    "arrivalTime" : 70,
+    "deadline" : 210,
+    "onTime" : true,
+    "cost" : 387.0,
+    "status" : "DELIVERED"
+  }, {
+    "cargoId" : "Cargo-Chemicals-4",
+    "type" : "HAZARDOUS",
+    "weight" : 35.0,
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "trainId" : "Train-2",
+    "departTime" : 146,
+    "arrivalTime" : 191,
+    "deadline" : 240,
+    "onTime" : true,
+    "cost" : 735.75,
+    "status" : "DELIVERED"
+  } ],
+  "trainLegs" : [ {
+    "trainId" : "Train-1",
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "departTime" : 15,
+    "arrivalTime" : 60,
+    "cargos" : [ "Cargo-Oil-1" ]
+  }, {
+    "trainId" : "Train-2",
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "departTime" : 25,
+    "arrivalTime" : 70,
+    "cargos" : [ "Cargo-Pipes-3" ]
+  }, {
+    "trainId" : "Train-2",
+    "from" : "Station-B",
+    "to" : "Station-A",
+    "departTime" : 85,
+    "arrivalTime" : 130,
+    "cargos" : [ ]
+  }, {
+    "trainId" : "Train-2",
+    "from" : "Station-A",
+    "to" : "Station-B",
+    "departTime" : 146,
+    "arrivalTime" : 191,
+    "cargos" : [ "Cargo-Chemicals-4" ]
+  } ],
+  "negotiationEvents" : [ ],
+  "incidentEvents" : [ ],
+  "conflictEvents" : [ {
+    "requestingTrain" : "Train-2",
+    "blockingTrain" : "Train-1",
+    "segmentId" : "Segment-A-B",
+    "cargoId" : "Cargo-Pipes-3",
+    "occupiedSlot" : "15-60",
+    "requestedStart" : 15,
+    "requestedEnd" : 60,
+    "nextFree" : 25
+  } ]
+}

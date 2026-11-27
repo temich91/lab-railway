@@ -1,0 +1,260 @@
+{
+  "scenarioName": "Сценарий 4: Многозвенные маршруты, подача порожняка и аварии (6 станций, 6 поездов)",
+  "stations": [
+    {
+      "name": "Station-A",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-B",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-C",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-D",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-E",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    },
+    {
+      "name": "Station-F",
+      "tracksCount": 4,
+      "loadingTime": 15,
+      "unloadingTime": 15
+    }
+  ],
+  "segments": [
+    {
+      "id": "Segment-A-B",
+      "stationA": "Station-A",
+      "stationB": "Station-B",
+      "distanceKm": 40.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-B-C",
+      "stationA": "Station-B",
+      "stationB": "Station-C",
+      "distanceKm": 45.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-C-D",
+      "stationA": "Station-C",
+      "stationB": "Station-D",
+      "distanceKm": 50.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-D-E",
+      "stationA": "Station-D",
+      "stationB": "Station-E",
+      "distanceKm": 40.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    },
+    {
+      "id": "Segment-E-F",
+      "stationA": "Station-E",
+      "stationB": "Station-F",
+      "distanceKm": 35.0,
+      "safeInterval": 10,
+      "doubleTrack": false
+    }
+  ],
+  "trains": [
+    {
+      "id": "Train-1",
+      "homeStation": "Station-A",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 60.0,
+      "operatingCostPerKm": 5.0,
+      "route": [],
+      "wagons": [
+        {
+          "id": "Wagon-1",
+          "compatibleType": "BULK",
+          "capacity": 70.0
+        }
+      ]
+    },
+    {
+      "id": "Train-2",
+      "homeStation": "Station-B",
+      "locomotivePower": 4800.0,
+      "maxTractionWeight": 3600.0,
+      "tareWeight": 460.0,
+      "speedKmH": 75.0,
+      "operatingCostPerKm": 5.5,
+      "route": [],
+      "wagons": [
+        {
+          "id": "Wagon-2",
+          "compatibleType": "LIQUID",
+          "capacity": 65.0
+        }
+      ]
+    },
+    {
+      "id": "Train-3",
+      "homeStation": "Station-C",
+      "locomotivePower": 5000.0,
+      "maxTractionWeight": 3800.0,
+      "tareWeight": 480.0,
+      "speedKmH": 80.0,
+      "operatingCostPerKm": 6.0,
+      "route": [],
+      "wagons": [
+        {
+          "id": "Wagon-3",
+          "compatibleType": "GENERAL",
+          "capacity": 75.0
+        }
+      ]
+    },
+    {
+      "id": "Train-4",
+      "homeStation": "Station-D",
+      "locomotivePower": 4200.0,
+      "maxTractionWeight": 3200.0,
+      "tareWeight": 420.0,
+      "speedKmH": 70.0,
+      "operatingCostPerKm": 5.2,
+      "route": [],
+      "wagons": [
+        {
+          "id": "Wagon-4",
+          "compatibleType": "PLATFORM",
+          "capacity": 60.0
+        }
+      ]
+    },
+    {
+      "id": "Train-5",
+      "homeStation": "Station-E",
+      "locomotivePower": 4600.0,
+      "maxTractionWeight": 3400.0,
+      "tareWeight": 440.0,
+      "speedKmH": 65.0,
+      "operatingCostPerKm": 5.8,
+      "route": [],
+      "wagons": [
+        {
+          "id": "Wagon-5",
+          "compatibleType": "HAZARDOUS",
+          "capacity": 55.0
+        }
+      ]
+    },
+    {
+      "id": "Train-6",
+      "homeStation": "Station-F",
+      "locomotivePower": 4500.0,
+      "maxTractionWeight": 3500.0,
+      "tareWeight": 450.0,
+      "speedKmH": 70.0,
+      "operatingCostPerKm": 5.4,
+      "route": [],
+      "wagons": [
+        {
+          "id": "Wagon-6",
+          "compatibleType": "BULK",
+          "capacity": 70.0
+        }
+      ]
+    }
+  ],
+  "cargos": [
+    {
+      "id": "Cargo-Multihop-A-to-C",
+      "readyTime": 0,
+      "type": "BULK",
+      "weight": 55.0,
+      "fromStation": "Station-A",
+      "toStation": "Station-C",
+      "deadline": 250,
+      "priority": 8,
+      "value": 1800.0
+    },
+    {
+      "id": "Cargo-Remote-Pickup-Liquid",
+      "readyTime": 0,
+      "type": "LIQUID",
+      "weight": 50.0,
+      "fromStation": "Station-A",
+      "toStation": "Station-B",
+      "deadline": 300,
+      "priority": 7,
+      "value": 1600.0
+    },
+    {
+      "id": "Cargo-Failure-Segment-C-to-E",
+      "readyTime": 10,
+      "type": "GENERAL",
+      "weight": 52.0,
+      "fromStation": "Station-C",
+      "toStation": "Station-E",
+      "deadline": 350,
+      "priority": 6,
+      "value": 2000.0
+    },
+    {
+      "id": "Cargo-Loco-Breakdown-D-to-F",
+      "readyTime": 0,
+      "type": "PLATFORM",
+      "weight": 48.0,
+      "fromStation": "Station-D",
+      "toStation": "Station-F",
+      "deadline": 400,
+      "priority": 5,
+      "value": 1700.0
+    },
+    {
+      "id": "Cargo-Hazardous-E-to-D",
+      "readyTime": 20,
+      "type": "HAZARDOUS",
+      "weight": 45.0,
+      "fromStation": "Station-E",
+      "toStation": "Station-D",
+      "deadline": 350,
+      "priority": 9,
+      "value": 2200.0
+    }
+  ],
+  "failures": [
+    {
+      "type": "TRACK_BLOCKED",
+      "target": "Segment-C-D",
+      "triggerTime": 30,
+      "duration": 40,
+      "description": "Плановый ремонт верхнего строения пути на перегоне Segment-C-D"
+    },
+    {
+      "type": "LOCOMOTIVE_BREAKDOWN",
+      "target": "Train-4",
+      "triggerTime": 15,
+      "duration": 45,
+      "description": "Неисправность тягового преобразователя поезда Train-4, ремонт в депо Station-D"
+    }
+  ]
+}
